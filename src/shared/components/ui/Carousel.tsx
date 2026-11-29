@@ -16,6 +16,7 @@ interface CarouselProps<T> {
   loop?: boolean;
   showArrows?: boolean;
   showDots?: boolean;
+  selectOnClick?: boolean;
   empty?: ReactNode;
   ariaLabel?: string;
   className?: string;
@@ -43,7 +44,7 @@ const slideVariants = cva("shrink-0", {
 });
 
 const arrowClassName =
-  "shrink-0 cursor-pointer rounded-full p-2 transition-colors hover:bg-white/15 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-current disabled:cursor-default disabled:opacity-30 disabled:hover:bg-transparent sm:p-3";
+  "shrink-0 cursor-pointer rounded-full p-2 transition-colors hover:bg-current/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-current disabled:cursor-default disabled:opacity-30 disabled:hover:bg-transparent sm:p-3";
 
 function prefersReducedMotion() {
   return typeof window !== "undefined" && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -60,6 +61,7 @@ export default function Carousel<T>({
   loop = true,
   showArrows = true,
   showDots = true,
+  selectOnClick = mode === "center",
   empty = null,
   ariaLabel = "Carrousel",
   className,
@@ -137,7 +139,12 @@ export default function Carousel<T>({
                   key={slide.map(getKey).join("|")}
                   data-active={active}
                   aria-hidden={!active}
-                  className={cn(slideVariants({ mode }), mode === "page" ? pageClassName : slideClassName)}
+                  onClick={selectOnClick && !active ? () => goTo(slideIndex) : undefined}
+                  className={cn(
+                    slideVariants({ mode }),
+                    selectOnClick && !active && "cursor-pointer",
+                    mode === "page" ? pageClassName : slideClassName,
+                  )}
                 >
                   {slide.map((item) => (
                     mode === "page"

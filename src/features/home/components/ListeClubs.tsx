@@ -21,7 +21,6 @@ export default function ListeClubs() {
       <Carousel
         mode="center"
         autoplay={3500}
-        showArrows={false}
         ariaLabel="Affiches des clubs"
         items={withPoster}
         getKey={(club) => club.id}
@@ -32,7 +31,7 @@ export default function ListeClubs() {
             src={pb.files.getURL(club, club.poster)}
             alt={`Affiche du club ${club.name}`}
             loading="lazy"
-            className="aspect-[3/4] w-full rounded-xl object-cover shadow-xl"
+            className="aspect-[3/4] w-full object-cover shadow-xl"
           />
         )}
       />

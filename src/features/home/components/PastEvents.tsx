@@ -26,7 +26,7 @@ export default function PastEvents() {
               ariaLabel="Affiches des évènements précédents"
               items={events}
               getKey={(event) => event.id}
-              slideClassName="aspect-[3/4] w-full overflow-hidden rounded-lg shadow-lg"
+              slideClassName="aspect-[3/4] w-full overflow-hidden shadow-lg"
               renderItem={(event) => (
                 <img
                   src={pb.files.getURL(event, event.poster, { thumb: "600x0" })}
