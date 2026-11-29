@@ -1,4 +1,4 @@
-import { NavLink } from "react-router";
+import { NavLink, useLocation } from "react-router";
 import useWeiImmersive from "@/features/wei/hooks/useWeiImmersive";
 import cn from "@/shared/utils/cn";
 
@@ -19,9 +19,10 @@ import UnivRennes from "@/assets/logos/univ-rennnes.svg?react";
 export default function Footer() {
 
   const isTransparent = useWeiImmersive();
+  const isHome = useLocation().pathname === "/";
 
   return (
-    <footer className="w-full">
+    <footer className={cn("w-full", isHome && "bg-accent-second")}>
       <Fur
         preserveAspectRatio="none"
         className={cn(
