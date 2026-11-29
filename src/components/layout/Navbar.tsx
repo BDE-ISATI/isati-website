@@ -47,7 +47,7 @@ export default function Navbar() {
       <div className="absolute left-1/2 flex -translate-x-1/2 items-center gap-2 sm:gap-4">
         <NavLink
           to="/salles"
-          className="rounded-sm text-sm font-semibold transition-colors hover:text-brand-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white aria-[current=page]:text-brand-200 sm:text-lg"
+          className="rounded-sm text-sm font-semibold transition-colors hover:text-brand-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white sm:text-lg"
         >
           Salles
         </NavLink>
