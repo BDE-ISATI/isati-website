@@ -49,9 +49,9 @@ function Home() {
 
       <div
         style={{ backgroundImage: `url(${Accueil})` }}
-        className="relative flex min-h-[85dvh] w-full flex-col items-center justify-center bg-cover bg-center bg-no-repeat px-4"
+        className="relative flex min-h-dvh w-full flex-col items-center justify-center bg-cover bg-center bg-no-repeat px-4"
       >
-        <div className="absolute inset-0 bg-linear-to-b from-black/50 via-black/20 to-black/40" />
+        <div className="absolute inset-x-0 top-0 h-16 bg-linear-to-b from-black/30 to-transparent sm:h-24" />
         <h1 className="sr-only">ISATI, le BDE de l'ESIR</h1>
         <Titre aria-hidden="true" className="relative z-10 h-48 w-auto max-w-full text-white drop-shadow-lg sm:h-64" />
         <a
@@ -59,7 +59,7 @@ function Home() {
           aria-label="Voir le prochain évènement"
           className="absolute bottom-6 z-10 rounded-full p-2 text-white transition-opacity hover:opacity-80 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
         >
-          <ChevronDown className="h-8 w-8 animate-bounce motion-reduce:animate-none" />
+          <ChevronDown className="h-8 w-8" />
         </a>
       </div>
 
