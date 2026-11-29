@@ -1,4 +1,4 @@
-import { Link } from "react-router";
+import { Link, useLocation } from "react-router";
 import Button from "@/shared/components/ui/Button";
 import ButtonLink from "@/shared/components/ui/ButtonLink";
 import cn from "@/shared/utils/cn";
@@ -26,15 +26,22 @@ export default function Navbar() {
   const currentWei = useCurrentWei();
   const wei = weiPhase(currentWei.data ?? null)?.isActive ? currentWei.data : null;
 
-  const isTransparent = useWeiImmersive();
+  const isHome = useLocation().pathname === "/";
+  const isTransparent = useWeiImmersive() || isHome;
   const canViewPanel = useHasPermission("view", "wei_panel");
   const navLinks = useEnabledNavLinks();
+
+  const centerLinks = [
+    { to: "/salles", label: "Salles" },
+    ...(wei ? [{ to: "/wei", label: "WEI" }] : []),
+  ];
 
   return (
     <nav
       className={cn(
-        "relative flex h-16 items-center justify-between px-4 text-accent-foreground sm:h-24 sm:px-6 transition-colors duration-300 motion-reduce:transition-none",
+        "flex h-16 items-center justify-between px-4 text-accent-foreground sm:h-24 sm:px-6 transition-colors duration-300 motion-reduce:transition-none",
         isTransparent ? "bg-transparent" : "bg-accent",
+        isHome ? "absolute inset-x-0 top-0 z-20" : "relative",
       )}
     >
 
@@ -42,22 +49,34 @@ export default function Navbar() {
         <Logo className="h-10 w-auto text-white sm:h-16"/>
       </Link>
 
-      {wei && (
-        <Link
-          to="/wei"
-          aria-label="WEI"
-          className="absolute left-1/2 flex -translate-x-1/2 items-center justify-center transition-transform duration-200 hover:scale-105 motion-reduce:transition-none"
-        >
-          <Tail
-            viewBox="0 315 949 385"
-            aria-hidden="true"
-            className="h-11 w-28 text-white sm:h-20 sm:w-52"
-          />
-          <span className="absolute text-base font-bold tracking-wide text-accent sm:text-2xl">
-            WEI
-          </span>
-        </Link>
-      )}
+      <div className="absolute left-1/2 flex -translate-x-1/2 items-center gap-1 sm:gap-3">
+        {centerLinks.map((link) => (
+          <Link
+            key={link.to}
+            to={link.to}
+            className="relative flex items-center justify-center transition-transform duration-200 hover:scale-105 motion-reduce:transition-none"
+          >
+            <Tail
+              viewBox="0 315 949 385"
+              aria-hidden="true"
+              className={cn(
+                "text-white",
+                centerLinks.length > 1
+                  ? "h-9 w-20 sm:h-14 sm:w-36 lg:h-20 lg:w-52"
+                  : "h-11 w-28 sm:h-20 sm:w-52",
+              )}
+            />
+            <span
+              className={cn(
+                "absolute font-bold tracking-wide text-accent",
+                centerLinks.length > 1 ? "text-xs sm:text-lg lg:text-2xl" : "text-base sm:text-2xl",
+              )}
+            >
+              {link.label}
+            </span>
+          </Link>
+        ))}
+      </div>
 
       <div className="flex items-center gap-2 sm:gap-4">
         {navLinks.data?.map((navLink) => (

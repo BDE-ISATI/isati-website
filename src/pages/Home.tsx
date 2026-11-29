@@ -14,6 +14,7 @@ import { ParticipationsStateOptions } from "@/shared/types/pocketbase-types";
 
 import Accueil from "@/assets/PageAccueil/Fond.jpg";
 import Titre from "@/assets/PageAccueil/Titre.svg?react";
+import ChevronDown from "@/assets/icons/chevron-down.svg?react";
 
 function Home() {
 
@@ -47,10 +48,18 @@ function Home() {
 
       <div
         style={{ backgroundImage: `url(${Accueil})` }}
-        className="relative flex min-h-screen w-full flex-col items-center justify-center bg-cover bg-fixed bg-center bg-no-repeat"
+        className="relative flex min-h-[85dvh] w-full flex-col items-center justify-center bg-cover bg-center bg-no-repeat px-4"
       >
-        <div className="absolute inset-0 backdrop-blur-[5px]" />
-        <Titre className="relative z-10 h-64 w-auto max-w-full text-white" />
+        <div className="absolute inset-0 bg-linear-to-b from-black/50 via-black/20 to-black/40" />
+        <h1 className="sr-only">ISATI, le BDE de l'ESIR</h1>
+        <Titre aria-hidden="true" className="relative z-10 h-48 w-auto max-w-full text-white drop-shadow-lg sm:h-64" />
+        <a
+          href="#a-la-une"
+          aria-label="Voir le prochain évènement"
+          className="absolute bottom-6 z-10 rounded-full p-2 text-white transition-opacity hover:opacity-80 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
+        >
+          <ChevronDown className="h-8 w-8 animate-bounce motion-reduce:animate-none" />
+        </a>
       </div>
 
       {message && (
