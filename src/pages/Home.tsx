@@ -13,8 +13,8 @@ import StudentCount from "@/features/home/components/StudentCount";
 import { stats } from "@/features/home/homeData";
 import { ParticipationsStateOptions } from "@/shared/types/pocketbase-types";
 
-import Accueil from "@/assets/PageAccueil/Fond.jpg";
-import Titre from "@/assets/PageAccueil/Titre.svg?react";
+import Accueil from "@/assets/page_accueil/Fond.jpg";
+import Titre from "@/assets/page_accueil/Titre.svg?react";
 import ChevronDown from "@/assets/icons/chevron-down.svg?react";
 
 function Home() {
@@ -47,10 +47,12 @@ function Home() {
   return (
     <div className="flex w-full flex-col">
 
-      <div
-        style={{ backgroundImage: `url(${Accueil})` }}
-        className="relative flex min-h-dvh w-full flex-col items-center justify-center bg-cover bg-center bg-no-repeat px-4"
-      >
+      <div className="relative isolate flex min-h-dvh w-full flex-col items-center justify-center overflow-hidden px-4">
+        <div
+          aria-hidden="true"
+          style={{ backgroundImage: `url(${Accueil})` }}
+          className="absolute inset-0 -z-10 scale-110 bg-cover bg-center bg-no-repeat blur-md"
+        />
         <div className="absolute inset-x-0 top-0 h-16 bg-linear-to-b from-black/30 to-transparent sm:h-24" />
         <h1 className="sr-only">ISATI, le BDE de l'ESIR</h1>
         <Titre aria-hidden="true" className="relative z-10 h-48 w-auto max-w-full text-white drop-shadow-lg sm:h-64" />

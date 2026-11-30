@@ -7,7 +7,7 @@ import useHasPermission from "@/features/roles/hooks/useHasPermission";
 
 import pb from "@/shared/lib/pocketbase";
 import { OrganigrammeMemberPoleOptions, type OrganigrammeMemberResponse } from "@/shared/types/pocketbase-types";
-import AjouterMembre from "@/assets/PageAccueil/ajouterMembre.svg?react";
+import AjouterMembre from "@/assets/page_accueil/ajouterMembre.svg?react";
 
 type Editing = {
   pole: OrganigrammeMemberPoleOptions
