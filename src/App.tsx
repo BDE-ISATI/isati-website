@@ -10,9 +10,6 @@ import Home from '@/pages/Home.tsx'
 import Layout from '@/components/layout/Layout'
 import Profile from '@/pages/Profile/Profile'
 import NotFound from '@/pages/NotFound'
-import Contact from '@/pages/Legal/Contact'
-import MentionsLegales from '@/pages/Legal/MentionsLegales'
-import Confidentialite from '@/pages/Legal/Confidentialite'
 
 import Account from '@/pages/Profile/settings/Account';
 import Activities from '@/pages/Profile/settings/Activities';
@@ -42,6 +39,11 @@ import FactionEdit from '@/pages/Wei/FactionEdit';
 import TeamNew from '@/pages/Wei/TeamNew';
 import TeamEdit from '@/pages/Wei/TeamEdit';
 
+import Contact from '@/pages/Legal/Contact';
+import MentionsLegales from '@/pages/Legal/MentionsLegales';
+import Confidentialite from '@/pages/Legal/Confidentialite';
+import PageSalles from '@/pages/PageSalles';
+
 function App() {
 
   const init = useAuthStore((s) => s.init)
@@ -56,6 +58,7 @@ function App() {
         <Route element={<Layout />}>
           <Route index element={<Home />}  />
           <Route path="/wei" element={<Wei />}/>
+          <Route path="/salles" element={<PageSalles />}/>
           
           <Route element={<RequirePermission action="view" resource="challenges" fallback={<RequireWeiParticipant />} />}>
             <Route path="/wei/challenge" element={<Challenge />}/>
@@ -111,7 +114,6 @@ function App() {
           <Route path="/contact" element={<Contact />} />
           <Route path="/mentions-legales" element={<MentionsLegales />} />
           <Route path="/confidentialite" element={<Confidentialite />} />
-
           <Route path="*" element={<NotFound />} />
         </Route>
 

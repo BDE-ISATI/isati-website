@@ -1,4 +1,4 @@
-import { Link } from "react-router";
+import { Link, NavLink, useLocation } from "react-router";
 import Button from "@/shared/components/ui/Button";
 import ButtonLink from "@/shared/components/ui/ButtonLink";
 import cn from "@/shared/utils/cn";
@@ -26,15 +26,17 @@ export default function Navbar() {
   const currentWei = useCurrentWei();
   const wei = weiPhase(currentWei.data ?? null)?.isActive ? currentWei.data : null;
 
-  const isTransparent = useWeiImmersive();
+  const isHome = useLocation().pathname === "/";
+  const isTransparent = useWeiImmersive() || isHome;
   const canViewPanel = useHasPermission("view", "wei_panel");
   const navLinks = useEnabledNavLinks();
 
   return (
     <nav
       className={cn(
-        "relative flex h-16 items-center justify-between px-4 text-accent-foreground sm:h-24 sm:px-6 transition-colors duration-300 motion-reduce:transition-none",
+        "flex h-16 items-center justify-between px-4 text-accent-foreground sm:h-24 sm:px-6 transition-colors duration-300 motion-reduce:transition-none",
         isTransparent ? "bg-transparent" : "bg-accent",
+        isHome ? "absolute inset-x-0 top-0 z-20" : "relative",
       )}
     >
 
@@ -42,22 +44,31 @@ export default function Navbar() {
         <Logo className="h-10 w-auto text-white sm:h-16"/>
       </Link>
 
-      {wei && (
-        <Link
-          to="/wei"
-          aria-label="WEI"
-          className="absolute left-1/2 flex -translate-x-1/2 items-center justify-center transition-transform duration-200 hover:scale-105 motion-reduce:transition-none"
+      <div className="absolute left-1/2 flex -translate-x-1/2 items-center gap-2 sm:gap-4">
+        <NavLink
+          to="/salles"
+          className="rounded-sm text-sm font-semibold transition-colors hover:text-brand-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white sm:text-lg"
         >
-          <Tail
-            viewBox="0 315 949 385"
-            aria-hidden="true"
-            className="h-11 w-28 text-white sm:h-20 sm:w-52"
-          />
-          <span className="absolute text-base font-bold tracking-wide text-accent sm:text-2xl">
-            WEI
-          </span>
-        </Link>
-      )}
+          Salles
+        </NavLink>
+
+        {wei && (
+          <Link
+            to="/wei"
+            aria-label="WEI"
+            className="relative flex items-center justify-center transition-transform duration-200 hover:scale-105 motion-reduce:transition-none"
+          >
+            <Tail
+              viewBox="0 315 949 385"
+              aria-hidden="true"
+              className="h-11 w-28 text-white sm:h-20 sm:w-52"
+            />
+            <span className="absolute text-base font-bold tracking-wide text-accent sm:text-2xl">
+              WEI
+            </span>
+          </Link>
+        )}
+      </div>
 
       <div className="flex items-center gap-2 sm:gap-4">
         {navLinks.data?.map((navLink) => (
@@ -66,7 +77,7 @@ export default function Navbar() {
             href={/^[a-z][a-z0-9+.-]*:\/\//i.test(navLink.url) ? navLink.url : `https://${navLink.url}`}
             target="_blank"
             rel="noreferrer noopener"
-            className="inline-block max-w-24 truncate rounded-sm text-xs font-medium underline-offset-4 transition-opacity hover:underline hover:opacity-80 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-foreground sm:max-w-none sm:text-base"
+            className="inline-block max-w-24 truncate rounded-sm text-xs font-medium transition-colors hover:text-brand-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-foreground sm:max-w-none sm:text-base"
           >
             {navLink.label}
           </a>

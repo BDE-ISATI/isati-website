@@ -15,5 +15,14 @@ export default defineConfig({
       { find: /^lottie-react$/, replacement: 'lottie-react/build/index.es.js' },
     ],
   },
- 
+  build: {
+    rolldownOptions: {
+      output: {
+        assetFileNames: ({ names }) =>
+          /\.(woff2?|ttf|otf)$/.test(names[0] ?? '')
+            ? 'assets/fonts/[name]-[hash][extname]'
+            : 'assets/[name]-[hash][extname]',
+      },
+    },
+  },
 })

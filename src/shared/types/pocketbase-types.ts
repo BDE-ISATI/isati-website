@@ -18,6 +18,7 @@ export const Collections = {
 	ClubDetails: "club_details",
 	ClubMember: "club_member",
 	Clubs: "clubs",
+	Events: "events",
 	Factions: "factions",
 	Locations: "locations",
 	NavLinks: "nav_links",
@@ -26,6 +27,7 @@ export const Collections = {
 	Participations: "participations",
 	Policies: "policies",
 	Roles: "roles",
+	RoomSyncConfig: "room_sync_config",
 	Rooms: "rooms",
 	Status: "status",
 	TeamScores: "team_scores",
@@ -229,6 +231,18 @@ export type ClubsRecord = {
 	updated: IsoAutoDateString
 }
 
+export type EventsRecord = {
+	created: IsoAutoDateString
+	date: IsoDateString
+	description?: string
+	id: string
+	link?: string
+	location?: string
+	poster?: FileNameString
+	title: string
+	updated: IsoAutoDateString
+}
+
 export type FactionsRecord = {
 	color?: string
 	created: IsoAutoDateString
@@ -344,13 +358,29 @@ export type RolesRecord = {
 	updated: IsoAutoDateString
 }
 
-export type RoomsRecord = {
+export const RoomSyncConfigLastSyncStatusOptions = {
+	"success": "success",
+	"error": "error",
+} as const
+export type RoomSyncConfigLastSyncStatusOptions = typeof RoomSyncConfigLastSyncStatusOptions[keyof typeof RoomSyncConfigLastSyncStatusOptions]
+export type RoomSyncConfigRecord<Troom_names = unknown> = {
 	created: IsoAutoDateString
-	ics_url?: string
+	ics_url: string
 	id: string
-	is_available?: boolean
-	name?: string
-	next_change?: IsoDateString
+	last_success_at?: IsoDateString
+	last_sync_at?: IsoDateString
+	last_sync_message?: string
+	last_sync_status?: RoomSyncConfigLastSyncStatusOptions
+	room_names: null | Troom_names
+	updated: IsoAutoDateString
+}
+
+export type RoomsRecord<Tedt = unknown> = {
+	checksum?: string
+	created: IsoAutoDateString
+	edt?: null | Tedt
+	id: string
+	name: string
 	updated: IsoAutoDateString
 }
 
@@ -454,11 +484,19 @@ export type ValidationsRecord = {
 	validator?: RecordIdString
 }
 
+export const WeiScoreEventsScopeOptions = {
+	"individual": "individual",
+	"team": "team",
+} as const
+export type WeiScoreEventsScopeOptions = typeof WeiScoreEventsScopeOptions[keyof typeof WeiScoreEventsScopeOptions]
 export type WeiScoreEventsRecord = {
+	challenge?: RecordIdString
 	id: string
 	points_awarded?: number
 	reviewed_at?: IsoDateString
+	scope?: WeiScoreEventsScopeOptions
 	team?: RecordIdString
+	user?: RecordIdString
 	wei?: RecordIdString
 }
 
@@ -490,6 +528,7 @@ export type ClubActivitiesResponse<Texpand = unknown> = Required<ClubActivitiesR
 export type ClubDetailsResponse<Texpand = unknown> = Required<ClubDetailsRecord> & BaseSystemFields<Texpand>
 export type ClubMemberResponse<Texpand = unknown> = Required<ClubMemberRecord> & BaseSystemFields<Texpand>
 export type ClubsResponse<Texpand = unknown> = Required<ClubsRecord> & BaseSystemFields<Texpand>
+export type EventsResponse<Texpand = unknown> = Required<EventsRecord> & BaseSystemFields<Texpand>
 export type FactionsResponse<Texpand = unknown> = Required<FactionsRecord> & BaseSystemFields<Texpand>
 export type LocationsResponse<Texpand = unknown> = Required<LocationsRecord> & BaseSystemFields<Texpand>
 export type NavLinksResponse<Texpand = unknown> = Required<NavLinksRecord> & BaseSystemFields<Texpand>
@@ -498,7 +537,8 @@ export type ParticipationScoresResponse<Texpand = unknown> = Required<Participat
 export type ParticipationsResponse<Texpand = unknown> = Required<ParticipationsRecord> & BaseSystemFields<Texpand>
 export type PoliciesResponse<Texpand = unknown> = Required<PoliciesRecord> & BaseSystemFields<Texpand>
 export type RolesResponse<Texpand = unknown> = Required<RolesRecord> & BaseSystemFields<Texpand>
-export type RoomsResponse<Texpand = unknown> = Required<RoomsRecord> & BaseSystemFields<Texpand>
+export type RoomSyncConfigResponse<Troom_names = unknown, Texpand = unknown> = Required<RoomSyncConfigRecord<Troom_names>> & BaseSystemFields<Texpand>
+export type RoomsResponse<Tedt = unknown, Texpand = unknown> = Required<RoomsRecord<Tedt>> & BaseSystemFields<Texpand>
 export type StatusResponse<Texpand = unknown> = Required<StatusRecord> & BaseSystemFields<Texpand>
 export type TeamScoresResponse<Texpand = unknown> = Required<TeamScoresRecord> & BaseSystemFields<Texpand>
 export type TeamsResponse<Texpand = unknown> = Required<TeamsRecord> & BaseSystemFields<Texpand>
@@ -522,6 +562,7 @@ export type CollectionRecords = {
 	club_details: ClubDetailsRecord
 	club_member: ClubMemberRecord
 	clubs: ClubsRecord
+	events: EventsRecord
 	factions: FactionsRecord
 	locations: LocationsRecord
 	nav_links: NavLinksRecord
@@ -530,6 +571,7 @@ export type CollectionRecords = {
 	participations: ParticipationsRecord
 	policies: PoliciesRecord
 	roles: RolesRecord
+	room_sync_config: RoomSyncConfigRecord
 	rooms: RoomsRecord
 	status: StatusRecord
 	team_scores: TeamScoresRecord
@@ -553,6 +595,7 @@ export type CollectionResponses = {
 	club_details: ClubDetailsResponse
 	club_member: ClubMemberResponse
 	clubs: ClubsResponse
+	events: EventsResponse
 	factions: FactionsResponse
 	locations: LocationsResponse
 	nav_links: NavLinksResponse
@@ -561,6 +604,7 @@ export type CollectionResponses = {
 	participations: ParticipationsResponse
 	policies: PoliciesResponse
 	roles: RolesResponse
+	room_sync_config: RoomSyncConfigResponse
 	rooms: RoomsResponse
 	status: StatusResponse
 	team_scores: TeamScoresResponse
